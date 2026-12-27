@@ -46,7 +46,7 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 5;
+  z-index: 25;
 }
 
 .balloon {
@@ -56,10 +56,15 @@ body {
   height: 58px;
   border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
   opacity: 0.9;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
   will-change: transform, opacity;
   animation: floatUp var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  -webkit-tap-highlight-color: transparent;
 }
 
+/* Bigger invisible touch area on mobile so balloons are easy to tap */
 .balloon::before {
   content: '';
   position: absolute;
@@ -70,6 +75,43 @@ body {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.42);
   transform: rotate(-22deg);
+  pointer-events: none;
+}
+
+.balloon-pop-text {
+  position: fixed;
+  z-index: 45;
+  transform: translate(-50%, -50%);
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #9f1239;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  padding: 4px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: popTextRise 1.35s var(--ease-spring) forwards;
+}
+
+@keyframes popTextRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -95%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -125%) scale(0.95);
+  }
 }
 
 .balloon::after {
@@ -81,6 +123,15 @@ body {
   height: 56px;
   background: rgba(159, 18, 57, 0.28);
   transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.balloon.is-popped {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.65);
+  pointer-events: none;
+  transition: transform 0.16s ease-out, opacity 0.16s ease-out;
 }
 
 @keyframes floatUp {

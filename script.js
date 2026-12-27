@@ -18,6 +18,54 @@
     '#c084fc',
   ];
 
+  function popBalloon(balloon) {
+    if (balloon.classList.contains('is-popped')) return;
+    const rect = balloon.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const color = balloon.style.background || '#e04f6d';
+
+    balloon.classList.add('is-popped');
+
+    // Mini confetti burst at balloon position
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const burstColors = [color, '#fde047', '#ffffff', '#fb7185', '#f472b6'];
+      for (let i = 0; i < 20; i++) {
+        const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.3;
+        const speed = 2.4 + Math.random() * 5.2;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 4 + Math.random() * 4,
+          color: burstColors[Math.floor(Math.random() * burstColors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          alpha: 1,
+        });
+      }
+      if (!animId) {
+        animId = requestAnimationFrame(tickConfetti);
+      }
+    }
+
+    // Small floating "Happy Birthday!" label
+    const msg = document.createElement('span');
+    msg.className = 'balloon-pop-text';
+    msg.textContent = 'Happy Birthday! 🎉';
+    msg.style.left = `${cx}px`;
+    msg.style.top = `${cy}px`;
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 1400);
+
+    // Respawn balloon smoothly after a short delay
+    setTimeout(() => {
+      balloon.style.left = `${4 + Math.random() * 92}%`;
+      balloon.classList.remove('is-popped');
+    }, 1800);
+  }
+
   function startBalloons() {
     if (balloonsStarted || !balloonsLayer) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -35,6 +83,16 @@
       b.style.setProperty('--delay', `${(Math.random() * 5).toFixed(2)}s`);
       b.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 70)}px`);
       b.style.setProperty('--tilt', `${Math.round((Math.random() - 0.5) * 16)}deg`);
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        popBalloon(b);
+      });
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        popBalloon(b);
+      });
       balloonsLayer.appendChild(b);
     }
   }
