@@ -46,7 +46,7 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 25;
+  z-index: 5;
 }
 
 .balloon {
@@ -172,6 +172,15 @@ body {
   align-items: center;
   justify-content: center;
   gap: 24px;
+  pointer-events: none;
+}
+
+.stage[data-state="open"] .reveal-area {
+  position: relative;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: none;
+  margin-top: 44px;
 }
 
 /* Top Bar */
@@ -305,6 +314,7 @@ body {
   border: none;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
   transform-style: preserve-3d;
   transition: transform 0.25s var(--ease-snap);
   will-change: transform;
@@ -481,7 +491,7 @@ body {
   position: relative;
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  pointer-events: auto;
+  pointer-events: none;
   margin-top: 44px;
 }
 
@@ -666,6 +676,7 @@ body {
 
 .tulip-2d {
   cursor: pointer;
+  pointer-events: auto;
   transform-box: fill-box;
   transform-origin: center bottom;
   transition: transform 0.28s var(--ease-spring), filter 0.22s ease;
@@ -785,6 +796,7 @@ body {
   border: none;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
   padding: 0;
   perspective: 900px;
   outline: none;
@@ -812,7 +824,9 @@ body {
   text-align: left;
   transform: translate3d(0, 0, 0);
   opacity: 0;
-  transition: transform 0.5s var(--ease-spring), opacity 0.3s var(--ease-spring);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-spring), opacity 0.3s var(--ease-spring), visibility 0s linear 0.3s;
   will-change: transform, opacity;
   z-index: 2;
   display: flex;
@@ -908,7 +922,10 @@ body {
 
 .envelope-wrap[data-open="true"] .envelope-letter {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   transform: translate3d(0, -140px, 0);
+  transition: transform 0.5s var(--ease-spring), opacity 0.3s var(--ease-spring), visibility 0s linear 0s;
   z-index: 20;
 }
 
