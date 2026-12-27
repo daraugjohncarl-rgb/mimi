@@ -7,13 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="balloons-layer" id="balloons-layer" aria-hidden="true"></div>
 
   <div class="ambient-bg" aria-hidden="true">
     <div class="glow glow-1"></div>
@@ -203,6 +204,32 @@
       </section>
     </section>
   </main>
+
+  <!-- Disney-Style Full-Screen Advance Happy New Year Overlay -->
+  <div class="newyear-overlay" id="newyear-banner" role="dialog" aria-modal="true" aria-label="Advance Happy New Year" hidden>
+    <div class="newyear-castle-card">
+      <svg class="newyear-arc" viewBox="0 0 360 72" aria-hidden="true">
+        <defs>
+          <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#facc15" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 62 Q180 -6 342 62" fill="none" stroke="url(#goldArc)" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="342,54 344.5,60 351,62 344.5,64 342,70 339.5,64 333,62 339.5,60" fill="#fde047"/>
+      </svg>
+
+      <div class="newyear-stars" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+      </div>
+
+      <p class="newyear-eyebrow">A Magical Year Ahead</p>
+      <h2 class="newyear-disney-title">Advance Happy New Year!</h2>
+      <p class="newyear-sub">Wishing you magic, joy, and dreams come true ✨</p>
+      <button type="button" class="newyear-close-btn" id="newyear-close-btn">Continue</button>
+    </div>
+  </div>
 
   <!-- Tulip Memory Spotlight Modal -->
   <div class="memory-modal-backdrop" id="memory-modal" hidden>

@@ -5,6 +5,39 @@
   const musicBtn = document.getElementById('music-btn');
   const musicBtnLabel = document.getElementById('music-btn-label');
   const bgMusic = document.getElementById('bg-music');
+  const balloonsLayer = document.getElementById('balloons-layer');
+  let balloonsStarted = false;
+
+  const BALLOON_COLORS = [
+    '#e04f6d',
+    '#f472b6',
+    '#eab308',
+    '#9f1239',
+    '#fb7185',
+    '#fde68a',
+    '#c084fc',
+  ];
+
+  function startBalloons() {
+    if (balloonsStarted || !balloonsLayer) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    balloonsStarted = true;
+
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span');
+      b.className = 'balloon';
+      const scale = 0.75 + Math.random() * 0.55;
+      b.style.left = `${4 + Math.random() * 92}%`;
+      b.style.width = `${Math.round(44 * scale)}px`;
+      b.style.height = `${Math.round(56 * scale)}px`;
+      b.style.background = BALLOON_COLORS[i % BALLOON_COLORS.length];
+      b.style.setProperty('--dur', `${8 + Math.random() * 6}s`);
+      b.style.setProperty('--delay', `${(Math.random() * 5).toFixed(2)}s`);
+      b.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 70)}px`);
+      b.style.setProperty('--tilt', `${Math.round((Math.random() - 0.5) * 16)}deg`);
+      balloonsLayer.appendChild(b);
+    }
+  }
 
   // Instant zero-delay gift open
   function openGift() {
@@ -18,6 +51,7 @@
       musicBtnLabel.textContent = 'Pause Music';
     }
     launchConfetti();
+    startBalloons();
   }
 
   musicBtn.addEventListener('click', () => {
@@ -101,14 +135,68 @@
     if (e.target === memoryModal) closeMemoryModal();
   });
 
-  // Interactive Envelope Note
+  // Interactive Envelope Note + Fireworks & New Year Message
   const envelopeWrap = document.getElementById('envelope-wrap');
   const envelopeBtn = document.getElementById('envelope-btn');
+  const newYearBanner = document.getElementById('newyear-banner');
+  const newYearCloseBtn = document.getElementById('newyear-close-btn');
+
+  if (newYearCloseBtn && newYearBanner) {
+    newYearCloseBtn.addEventListener('click', () => {
+      newYearBanner.hidden = true;
+    });
+    newYearBanner.addEventListener('click', (e) => {
+      if (e.target === newYearBanner) newYearBanner.hidden = true;
+    });
+  }
+
+  function launchFireworks(bursts = 3) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const fwColors = ['#fde047', '#f59e0b', '#fb7185', '#f43f5e', '#c084fc', '#38bdf8', '#ffffff'];
+
+    for (let b = 0; b < bursts; b++) {
+      setTimeout(() => {
+        const cx = canvas.width * (0.2 + Math.random() * 0.6);
+        const cy = canvas.height * (0.16 + Math.random() * 0.4);
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const speed = 2.8 + Math.random() * 5.8;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 3.5 + Math.random() * 3.5,
+            color: fwColors[Math.floor(Math.random() * fwColors.length)],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            alpha: 1,
+          });
+        }
+        if (!animId) {
+          animId = requestAnimationFrame(tickConfetti);
+        }
+      }, b * 240);
+    }
+  }
+
   if (envelopeWrap && envelopeBtn) {
     envelopeBtn.addEventListener('click', () => {
       const isOpen = envelopeWrap.dataset.open === 'true';
-      envelopeWrap.dataset.open = isOpen ? 'false' : 'true';
-      envelopeBtn.setAttribute('aria-expanded', String(!isOpen));
+      if (!isOpen) {
+        // Opening the envelope -> fireworks!
+        envelopeWrap.dataset.open = 'true';
+        envelopeBtn.setAttribute('aria-expanded', 'true');
+        if (newYearBanner) newYearBanner.hidden = true;
+        launchFireworks(3);
+      } else {
+        // Closing the envelope -> fireworks + Advance Happy New Year!
+        envelopeWrap.dataset.open = 'false';
+        envelopeBtn.setAttribute('aria-expanded', 'false');
+        if (newYearBanner) newYearBanner.hidden = false;
+        launchFireworks(5);
+      }
     });
   }
 

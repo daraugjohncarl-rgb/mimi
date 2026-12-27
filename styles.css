@@ -40,6 +40,69 @@ body {
   z-index: 40;
 }
 
+/* Floating Up Balloons */
+.balloons-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -140px;
+  width: 46px;
+  height: 58px;
+  border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+  opacity: 0.9;
+  will-change: transform, opacity;
+  animation: floatUp var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.balloon::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  width: 10px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  transform: rotate(-22deg);
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1.5px;
+  height: 56px;
+  background: rgba(159, 18, 57, 0.28);
+  transform: translateX(-50%);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(var(--drift, 24px), -60vh, 0) rotate(var(--tilt, 6deg));
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 24px) * -0.6), -125vh, 0) rotate(calc(var(--tilt, 6deg) * -1));
+    opacity: 0;
+  }
+}
+
 /* Ambient Background Glows removed for clean flat background */
 .ambient-bg {
   display: none;
@@ -780,6 +843,123 @@ body {
   opacity: 1;
   transform: translate3d(0, -140px, 0);
   z-index: 20;
+}
+
+/* Disney-Style Full-Screen Advance Happy New Year Overlay */
+.newyear-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(30, 58, 138, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%);
+  backdrop-filter: blur(6px);
+  animation: fadeInOverlay 0.38s var(--ease-spring);
+}
+
+.newyear-overlay[hidden] {
+  display: none;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.newyear-castle-card {
+  position: relative;
+  width: min(100%, 540px);
+  text-align: center;
+  padding: 36px 28px 32px;
+  border-radius: 28px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.28) 0%, rgba(15, 23, 42, 0.82) 72%);
+  animation: newYearPop 0.5s var(--ease-spring);
+}
+
+.newyear-arc {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto -6px;
+}
+
+.newyear-stars {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  color: #fde047;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  animation: twinkleStars 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkleStars {
+  from { opacity: 0.65; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.newyear-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #fde68a;
+  margin-bottom: 8px;
+}
+
+.newyear-disney-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: #fffdf5;
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.65), 0 4px 14px rgba(15, 23, 42, 0.7);
+  margin-bottom: 12px;
+}
+
+.newyear-sub {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(255, 253, 245, 0.9);
+  margin-bottom: 22px;
+}
+
+.newyear-close-btn {
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1.5px solid #facc15;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fef9c3;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-snap), background-color 0.18s ease;
+}
+
+.newyear-close-btn:hover {
+  background: rgba(250, 204, 21, 0.28);
+  transform: translateY(-2px);
+}
+
+.newyear-close-btn:active {
+  transform: scale(0.96);
+}
+
+@keyframes newYearPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .polaroid-frame {
